@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://dhingasf36wcc"]
+
+[ext_resource type="Script" uid="uid://dsl7sbdsesepm" path="res://scripts/beat_bar.gd" id="1_c01mt"]
+[ext_resource type="Script" uid="uid://5bs30665mkop" path="res://scripts/beat_manager.gd" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://b2vmmg57tabq" path="res://scripts/player.gd" id="2_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://dtrgg07w4rrwn" path="res://scenes/Enemy.tscn" id="3_rarhs"]
+[ext_resource type="Texture2D" uid="uid://bvm3slkucpsnv" path="res://assets/Dante Placeholder.png" id="4_rarhs"]
+[ext_resource type="AudioStream" uid="uid://b6nhots0nn7x" path="res://audio/VULFPECK  Dean Town.mp3" id="6_c01mt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcsgt"]
+size = Vector2(90, 194)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rarhs"]
+size = Vector2(1000, 20)
+
+[node name="Main" type="Node"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="BeatBar" type="ColorRect" parent="UI"]
+modulate = Color(0.51718444, 0.5171845, 0.51718444, 1)
+custom_minimum_size = Vector2(400, 20)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 3.0
+offset_right = 200.0
+offset_bottom = 28.0
+grow_horizontal = 2
+color = Color(0.015686275, 0.5882353, 0.78039217, 1)
+script = ExtResource("1_c01mt")
+
+[node name="BeatMarker" type="ColorRect" parent="UI/BeatBar"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -15.0
+offset_right = 15.0
+offset_bottom = 30.0
+grow_horizontal = 2
+color = Color(0.54901963, 0.54901963, 0.54901963, 1)
+
+[node name="BeatManager" type="Node" parent="."]
+script = ExtResource("1_elqb8")
+
+[node name="Timer" type="Timer" parent="BeatManager"]
+wait_time = 0.458
+autostart = true
+
+[node name="Enemy" parent="." instance=ExtResource("3_rarhs")]
+position = Vector2(207, 243)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("2_0bbpv")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("4_rarhs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(3, -4)
+shape = SubResource("RectangleShape2D_vcsgt")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(194, 367)
+shape = SubResource("RectangleShape2D_rarhs")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_c01mt")
+autoplay = true

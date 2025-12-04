@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://be82v18i2w60m"]
+
+[ext_resource type="PackedScene" uid="uid://dhingasf36wcc" path="res://scenes/Main.tscn" id="1_ap0xx"]
+[ext_resource type="Texture2D" uid="uid://c81rdmxa2k07o" path="res://assets/game background.webp" id="2_tv3pq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv3pq"]
+size = Vector2(1000, 40)
+
+[node name="Main" instance=ExtResource("1_ap0xx")]
+
+[node name="Floor2" type="StaticBody2D" parent="." index="3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor2" index="0"]
+position = Vector2(273, 364)
+shape = SubResource("RectangleShape2D_tv3pq")
+
+[node name="Sprite2D" parent="Player" index="0"]
+position = Vector2(285, 23)
+
+[node name="CollisionShape2D" parent="Player" index="1"]
+position = Vector2(284, 20)
+
+[node name="Background" parent="." index="8"]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.075
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tv3pq")
+metadata/_edit_use_anchors_ = true
