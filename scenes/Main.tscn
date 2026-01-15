@@ -1,11 +1,10 @@
-[gd_scene load_steps=56 format=3 uid="uid://dhingasf36wcc"]
+[gd_scene load_steps=67 format=3 uid="uid://dhingasf36wcc"]
 
 [ext_resource type="Script" uid="uid://dsl7sbdsesepm" path="res://scripts/beat_bar.gd" id="1_c01mt"]
 [ext_resource type="Script" uid="uid://5bs30665mkop" path="res://scripts/beat_manager.gd" id="1_elqb8"]
 [ext_resource type="Texture2D" uid="uid://c81rdmxa2k07o" path="res://assets/game background.webp" id="1_q8u5g"]
 [ext_resource type="Script" uid="uid://b2vmmg57tabq" path="res://scripts/player.gd" id="2_0bbpv"]
 [ext_resource type="Script" uid="uid://dr367tgu7v8ki" path="res://scripts/beat_marker.gd" id="3_nxtc6"]
-[ext_resource type="Texture2D" uid="uid://bvm3slkucpsnv" path="res://assets/Dante Placeholder.png" id="4_rarhs"]
 [ext_resource type="AudioStream" uid="uid://b6nhots0nn7x" path="res://audio/VULFPECK  Dean Town.mp3" id="6_c01mt"]
 [ext_resource type="Texture2D" uid="uid://dymxyaywxe1d3" path="res://assets/player/ATTACK 1.png" id="7_qmy6f"]
 [ext_resource type="PackedScene" uid="uid://c8qkq80p51dpu" path="res://scenes/floating_text.tscn" id="8_jlsqs"]
@@ -13,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cbdlyfj25tyya" path="res://scripts/enemy.gd" id="8_q8u5g"]
 [ext_resource type="Texture2D" uid="uid://cq6xsgrtx4djk" path="res://assets/player/IDLE.png" id="9_3p2gp"]
 [ext_resource type="Texture2D" uid="uid://ivc2i2ydkd6u" path="res://assets/player/RUN.png" id="10_cvmbd"]
+[ext_resource type="Script" uid="uid://dshnxl1hb501i" path="res://scripts/health_ui.gd" id="11_health"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcsgt"]
 size = Vector2(47, 82)
@@ -302,8 +302,86 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rarhs"]
 size = Vector2(1897, 20)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjd11"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmy6f"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwfav"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3p2gp"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvmbd"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjpm3"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knagv"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_siyqs"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb578"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vshs7"]
+atlas = ExtResource("9_3p2gp")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ki8c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjd11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmy6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwfav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3p2gp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvmbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjpm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knagv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_siyqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb578")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vshs7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jlsqs"]
-size = Vector2(99, 195)
+size = Vector2(48, 98)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q8u5g"]
 size = Vector2(171, 45)
@@ -353,6 +431,35 @@ grow_horizontal = 2
 color = Color(0.54901963, 0.54901963, 0.54901963, 1)
 script = ExtResource("3_nxtc6")
 
+[node name="HealthBars" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("11_health")
+player_path = NodePath("../Player")
+enemy_path = NodePath("../Enemy")
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="UI/HealthBars"]
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 236.0
+offset_bottom = 32.0
+value = 100.0
+show_percentage = false
+
+[node name="EnemyHealthBar" type="ProgressBar" parent="UI/HealthBars"]
+custom_minimum_size = Vector2(220, 16)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 236.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+
 [node name="BeatManager" type="Node" parent="."]
 script = ExtResource("1_elqb8")
 
@@ -384,15 +491,18 @@ shape = SubResource("RectangleShape2D_rarhs")
 [node name="FloatingText" parent="." instance=ExtResource("8_jlsqs")]
 
 [node name="Enemy" type="CharacterBody2D" parent="." groups=["Enemy"]]
+position = Vector2(1021, 416.5)
 script = ExtResource("8_q8u5g")
 
-[node name="Sprite2D" type="Sprite2D" parent="Enemy" groups=["Enemy"]]
-position = Vector2(1021, 416.5)
-texture = ExtResource("4_rarhs")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" groups=["Enemy"]]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_2ki8c")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" groups=["Enemy"]]
-position = Vector2(1017.5, 414)
+texture_filter = 2
+position = Vector2(0, 48.5)
 shape = SubResource("RectangleShape2D_jlsqs")
 metadata/_edit_group_ = true
 

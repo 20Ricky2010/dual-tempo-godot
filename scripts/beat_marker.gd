@@ -16,5 +16,8 @@ func set_timing_result(result: String):
 			self.color = miss_color
 	
 	# luego vuelve a negro
-	await get_tree().create_timer(0.15).timeout
-	self.color = default_color
+	var tree = get_tree()
+	if tree:
+		await tree.create_timer(0.15).timeout
+	if is_inside_tree():
+		self.color = default_color

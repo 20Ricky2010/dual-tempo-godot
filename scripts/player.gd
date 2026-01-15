@@ -15,7 +15,7 @@ var health := 100
 
 # ← MOVIMIENTO
 const SPEED := 200
-const JUMP_FORCE := -350
+const JUMP_FORCE := -500
 const GRAVITY := 900
 
 # ← DASH
@@ -27,6 +27,9 @@ var dash_timer := 0.0
 # Combo
 var combo: int = 0
 var max_combo: int = 0
+
+# Última dirección para dash cuando no hay input
+var facing_dir := 1
 
 # ← ATAQUE RÍTMICO (PRO)
 @onready var beat_manager = get_node("../BeatManager")
@@ -64,22 +67,44 @@ func start_attack():
 func _physics_process(delta):
 
 	# GRAVEDAD
-	if not is_on_floor():
+	if not is_on_floor() and not is_dashing:
 		velocity.y += GRAVITY * delta
+
+	# DASH activo: mantener velocidad fija y sin caída
+	if is_dashing:
+		dash_timer -= delta
+		velocity.x = facing_dir * DASH_SPEED
+		velocity.y = 0
+		if dash_timer <= 0:
+			is_dashing = false
 
 	var direction := 0
 	if Input.is_action_pressed("move_left"):
 		direction = -1
 	if Input.is_action_pressed("move_right"):
 		direction = 1
-	
-	# Solo mover si no está atacando
+
+	if direction != 0:
+		facing_dir = direction
+
+	# SALTO
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not is_dashing and not is_attacking:
+		velocity.y = JUMP_FORCE
+
+	# DASH
+	if Input.is_action_just_pressed("dash") and not is_dashing and not is_attacking:
+		is_dashing = true
+		dash_timer = DASH_TIME
+		velocity.y = 0
+		velocity.x = facing_dir * DASH_SPEED
+
+	# Solo mover si no está atacando ni dashing
 	if not is_dashing and not is_attacking:
 		velocity.x = direction * SPEED
 
 	# FLIP
-	if direction != 0:
-		anim.flip_h = direction < 0
+	if facing_dir != 0:
+		anim.flip_h = facing_dir < 0
 
 	move_and_slide()
 
@@ -91,9 +116,9 @@ func _physics_process(delta):
 	elif is_attacking:
 		play_anim("Attack") # se mantiene hasta que termine
 	elif is_dashing:
-		play_anim("Run") # temporal
+		play_anim("Run") # reutilizamos run para dash
 	elif not is_on_floor():
-		play_anim("Idle") # temporal salto
+		play_anim("Idle") # reutilizamos idle para salto
 	elif abs(velocity.x) > 10:
 		play_anim("Run")
 	else:
@@ -149,7 +174,11 @@ func receive_damage(amount):
 	is_hurt = true
 	play_anim("Hurt")
 
-	await get_tree().create_timer(0.15).timeout
+	var tree = get_tree()
+	if tree:
+		await tree.create_timer(0.15).timeout
+	else:
+		return
 	is_hurt = false
 
 	if health <= 0:
@@ -157,7 +186,7 @@ func receive_damage(amount):
 
 func die():
 	print("☠️ Player died")
-	queue_free()
+	get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
 
 
 # =============================
@@ -168,7 +197,9 @@ func show_floating_text(text: String, color: Color):
 	ft.text = text
 	ft.modulate = color
 	ft.position = Vector2(global_position.x, global_position.y - 40)
-	get_tree().current_scene.add_child(ft)
+	var tree = get_tree()
+	if tree and tree.current_scene:
+		tree.current_scene.add_child(ft)
 
 func show_combo_text():
 	if combo <= 1: return
@@ -178,4 +209,6 @@ func show_combo_text():
 	ft.modulate = Color(0.2, 0.6, 1.0)
 	ft.position = Vector2(global_position.x, global_position.y - 70)
 	ft.scale = Vector2(1.2, 1.2)
-	get_tree().current_scene.add_child(ft)
+	var tree = get_tree()
+	if tree and tree.current_scene:
+		tree.current_scene.add_child(ft)
